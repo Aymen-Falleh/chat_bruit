@@ -1,0 +1,55 @@
+.send-button {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  position: relative;
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.send-button:hover:not(.disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  animation: shake 0.5s ease-in-out;
+}
+
+.send-button.running-away {
+  animation: shake 0.3s ease-in-out;
+}
+
+.send-button:active:not(.disabled) {
+  transform: scale(0.95);
+}
+
+.send-button.disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.button-text {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .send-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .button-text {
+    display: none;
+  }
+}
+
